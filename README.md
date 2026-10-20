@@ -6,7 +6,7 @@
 [![GitHub](https://img.shields.io/badge/GitHub-yakhyo-black.svg?logo=github)](https://github.com/yakhyo)
 
 > [!TIP]
-> The models and functionality in this repository are **integrated into [UniFace](https://github.com/yakhyo/uniface)** — an all-in-one face analysis toolkit.<br>
+> The models and functionality in this repository are **integrated into [UniFace](https://github.com/yakhyo/uniface)**, a unified face analysis library for Python.<br>
 > [![PyPI Version](https://img.shields.io/pypi/v/uniface.svg)](https://pypi.org/project/uniface/) [![GitHub Stars](https://img.shields.io/github/stars/yakhyo/uniface)](https://github.com/yakhyo/uniface/stargazers) [![License](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
 ONNX Runtime inference for [EdgeFace](https://github.com/otroshi/edgeface) face recognition. Uses [UniFace](https://github.com/yakhyo/uniface) for face detection and alignment.
@@ -66,9 +66,10 @@ from uniface.detection import SCRFD
 detector = SCRFD()
 recognizer = EdgeFace("weights/edgeface_xxs.onnx")
 
-image = cv2.imread("image.jpg")
-faces = detector.detect(image)
-embedding = recognizer.get_normalized_embedding(image, faces[0].landmarks)
+image1 = cv2.imread("image1.jpg")
+image2 = cv2.imread("image2.jpg")
+emb1 = recognizer.get_normalized_embedding(image1, detector.detect(image1)[0].landmarks)
+emb2 = recognizer.get_normalized_embedding(image2, detector.detect(image2)[0].landmarks)
 
 similarity = compute_similarity(emb1, emb2, normalized=True)
 ```
